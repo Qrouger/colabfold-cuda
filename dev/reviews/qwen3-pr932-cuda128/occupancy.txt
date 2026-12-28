@@ -1,0 +1,10 @@
+base GPU NVIDIA RTX 4500 Ada Generation SMs=60 cc=89
+base occupancy outbytes=1 a16=0 regs=199 local=0 smem=43008 blocks=2
+base occupancy outbytes=1 a16=1 regs=179 local=0 smem=43008 blocks=2
+base occupancy outbytes=2 a16=0 regs=199 local=0 smem=43008 blocks=2
+base occupancy outbytes=2 a16=1 regs=179 local=0 smem=43008 blocks=2
+patch GPU NVIDIA RTX 4500 Ada Generation SMs=60 cc=89
+patch occupancy outbytes=1 a16=0 regs=168 local=32 smem=30720 blocks=3
+patch occupancy outbytes=1 a16=1 regs=168 local=8 smem=30720 blocks=3
+patch occupancy outbytes=2 a16=0 regs=168 local=32 smem=30720 blocks=3
+patch occupancy outbytes=2 a16=1 regs=168 local=8 smem=30720 blocks=3

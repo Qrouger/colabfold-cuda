@@ -1,0 +1,24 @@
+========= COMPUTE-SANITIZER
+GPU NVIDIA RTX 4500 Ada Generation SMs=60 cc=89
+occupancy outbytes=1 a16=0 regs=168 local=32 smem=30720 blocks=3
+occupancy outbytes=1 a16=1 regs=168 local=8 smem=30720 blocks=3
+occupancy outbytes=2 a16=0 regs=168 local=32 smem=30720 blocks=3
+occupancy outbytes=2 a16=1 regs=168 local=8 smem=30720 blocks=3
+ok n=129 h=1 rows=1 seed=11 a16=0 bytes=6192 overflow=0
+ok n=129 h=1 rows=1 seed=11 a16=0 bytes=12384 overflow=0
+ok n=129 h=1 rows=1 seed=11 a16=1 bytes=6192 overflow=0
+ok n=129 h=1 rows=1 seed=11 a16=1 bytes=12384 overflow=0
+ok n=129 h=1 rows=5 seed=11 a16=0 bytes=30960 overflow=0
+ok n=129 h=1 rows=5 seed=11 a16=0 bytes=61920 overflow=0
+ok n=129 h=1 rows=5 seed=11 a16=1 bytes=30960 overflow=0
+ok n=129 h=1 rows=5 seed=11 a16=1 bytes=61920 overflow=0
+ok n=129 h=16 rows=1 seed=11 a16=0 bytes=99072 overflow=0
+ok n=129 h=16 rows=1 seed=11 a16=0 bytes=198144 overflow=0
+ok n=129 h=16 rows=1 seed=11 a16=1 bytes=99072 overflow=0
+ok n=129 h=16 rows=1 seed=11 a16=1 bytes=198144 overflow=0
+ok n=129 h=16 rows=5 seed=11 a16=0 bytes=495360 overflow=0
+ok n=129 h=16 rows=5 seed=11 a16=0 bytes=990720 overflow=0
+ok n=129 h=16 rows=5 seed=11 a16=1 bytes=495360 overflow=0
+ok n=129 h=16 rows=5 seed=11 a16=1 bytes=990720 overflow=0
+========= ERROR SUMMARY: 0 errors
+exit=0
