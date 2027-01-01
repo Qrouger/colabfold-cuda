@@ -398,9 +398,19 @@ inline void writeConfidences(const std::string& pdbPath, const std::vector<size_
                              double ptmRna = NAN, bool detail = true, bool detailContacts = true) {
   matrixjson::Task<void> writing;
   if (detail)
-    writing = matrixjson::spawn([&, ids = chainNames(), failThrows = lfdone::failThrows] {
-      struct Set { bool prev; ~Set() { lfdone::failThrows = prev; } } set{lfdone::failThrows};
+    writing = matrixjson::spawn([&, ids = chainNames(), failThrows = lfdone::failThrows,
+                                 donePath = lfdone::path] {
+      // lfFailJob reads BOTH lfdone::failThrows and lfdone::path, and both are
+      // thread-local.  serveJobs marks a served job by setting path, not
+      // failThrows, so carrying failThrows alone leaves this thread with neither
+      // set: a refusal here would _exit the whole server instead of failing the
+      // one job, and write no .done, leaving a client waiting on a dead process.
+      struct Set {
+        bool prev; std::string prevPath;
+        ~Set() { lfdone::failThrows = prev; lfdone::path = prevPath; }
+      } set{lfdone::failThrows, lfdone::path};
       lfdone::failThrows = failThrows;
+      lfdone::path = donePath;
       chainNames() = ids;
       writeConfidencesFile(pdbPath, order, n, dense, plddt, contact, contactText,
                            [&] { return paeText.empty() ? matrixText2(pae.data(), n) : std::move(paeText); }, detailContacts);
