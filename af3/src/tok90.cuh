@@ -47,9 +47,10 @@ inline void tokOvfDiag(unsigned& mask, int& mx) {
 // and the row sum l in f32 ALU registers overlapped with P V (no mmaL or ONES buffer), freeing SMEM for NST = 4 stages.
 
 namespace tk90 {
+int tok5s3qW4Default();   // af3/src/tok90_defaults.cu (host-only, see there)
 inline int tok5s3qEnv()    { static const int v = getenv("AF3_TOK_5S3Q") ? atoi(getenv("AF3_TOK_5S3Q")) : 1; return v; }
 inline int tok5s3q800Env() { static const int v = getenv("AF3_TOK_5S3Q_800") ? atoi(getenv("AF3_TOK_5S3Q_800")) : 1; return v; }
-inline int tok5s3qW4Env()  { static const int v = getenv("AF3_TOK_5S3Q_W4") ? atoi(getenv("AF3_TOK_5S3Q_W4")) : 1; return v; }
+inline int tok5s3qW4Env()  { static const int v = getenv("AF3_TOK_5S3Q_W4") ? atoi(getenv("AF3_TOK_5S3Q_W4")) : tok5s3qW4Default(); return v; }
 inline int tok469Env()     { static const int v = getenv("AF3_TOK_469") ? atoi(getenv("AF3_TOK_469")) : 1; return v; }
 inline bool tokG8Env()     { static const bool on = !(getenv("AF3_TOK_G8") && !atoi(getenv("AF3_TOK_G8"))); return on; }
 inline LF_TLS bool TOK90_BIASPRE = false;   // (set around a call by a caller whose bias is not rewritten in the step)
